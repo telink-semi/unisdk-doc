@@ -1,0 +1,1233 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>V0.4.1(FR) &#8212; UniSDK 0.4.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/extra.css?v=3aef283f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=a3cf13c8"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'releases/0.4.1/Unified_SDK_Release_Note';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Contribution Guide" href="../../contribute/index.html" />
+    <link rel="prev" title="V0.4.0(FR)" href="../0.4.0/Unified_SDK_Release_Note.html" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+<link rel="stylesheet" href="../../_static/extra.css" />
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt="UniSDK 0.4.1 documentation - Home"/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="UniSDK 0.4.1 documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../index.html">
+                    UniSDK — Telink Unified Software Development Kit
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction/index.html">UniSDK Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/environment_setup.html">Development Environment Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/get_sdk.html">Get and Import the SDK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/first_example.html">Compile, Flash and Run Your First Example (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../developing/index.html">Development Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/setup_linux.html">Linux Environment Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/setup_macos.html">macOS Environment Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/setup_windows.html">Windows Environment Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/blinky.html">First Example: Blinky (CLI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/directory_structure.html">SDK Directory Structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/project_management.html">Project Creation &amp; Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/core_architecture.html">Core Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/init_hooks.html">Init hooks documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/public_api.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/debugging.html">Debugging &amp; Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/ide_integration.html">IDE Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developing/clangd.html">clangd Setup Guide for VSCode</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Chips &amp; Boards</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/index.html">Chips and Boards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/chips/TL321X.html">TL321X Chip Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/chips/TL721X.html">TL721X Chip Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/chips/TLSR922X.html">TLSR922X Chip Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/chips/TLSR952X.html">TLSR952X Chip Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/boards/TL3218X_EVK.html">TL3218X_EVK Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/boards/TL7218X_EVK.html">TL7218X_EVK Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/boards/TLSR9228A_EVK.html">TLSR9228A_EVK Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/boards/TLSR9528A_EVK.html">TLSR9528A_EVK Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chips_boards/boards/TLSR9528A_DONGLE.html">TLSR9528A_DONGLE</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Peripherals &amp; Drivers</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/index.html">Peripherals and Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/gpio.html">GPIO Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/uart.html">UART Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/pm.html">Power Management (PM) Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/analog.html">Analog Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/plic.html">PLIC Interrupt Controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/i2c.html">I2C Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/spi.html">SPI Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/adc.html">ADC Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/dma.html">DMA Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/wdt.html">Watchdog Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/timer.html">Timer Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/usb.html">USB Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../peripherals/pmp.html">PMP Driver</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Connectivity</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../connectivity/index.html">Connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../connectivity/ble/controller.html">BLE Controller Coding Standards</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">System Services</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../system_services/index.html">System Services</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Build &amp; Configuration</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../build_config/index.html">Build &amp; Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_config/cmake_system.html">CMake Build System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_config/kconfig_system.html">Kconfig Configuration System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_config/west_commands.html">West Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_config/make_support.html">Make Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_config/build_flow.html">Build Flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_config/build_system_architecture.html">UniSDK Build System Architecture Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_config/extensions.html">Extensions &amp; Customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_config/reference.html">File &amp; Script Reference</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Development Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../tools/index.html">Development Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/bdt.html">BDT Burning and Debugging Tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/pinmux.html">Pinmux Pin Configuration Tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/menuconfig.html">Menuconfig Configuration Interface</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Security</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">Security</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Production Guide</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../productization/index.html">Production Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Samples &amp; Demos</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../samples/index.html">Samples &amp; Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/gpio.html">GPIO Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/uart.html">UART Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/pm.html">PM Power Management Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/pmp.html">PMP Driver Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/umode.html">U-mode Driver Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/adc.html">ADC Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/dma.html">DMA Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/i2c.html">I2C Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/spi.html">SPI Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/i2s.html">I2S Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/ble.html">BLE Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/ble_host.html">BLE Host Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/rf.html">RF Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/irq_nesting.html">IRQ Nesting Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/stimer.html">STIMER Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/wdt.html">Watchdog Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/usb_cdc.html">USB CDC Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/random.html">Random Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/nv_storage.html">NV Storage Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/system_log.html">System Log Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/task_planner.html">Task Planner Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/audio.html">Audio Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/mbedtls.html">mbedTLS Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/mcuboot.html">MCUboot Bootloader Sample</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api_reference/index.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="simple">
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../kconfig_reference/index.html">Kconfig Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../yaml_reference/index.html">YAML Description Reference</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0.2.0/Unified_SDK_Release_Note.html">V0.2.0(FR)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0.3.0/Unified_SDK_Release_Note.html">V0.3.0(FR)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0.4.0/Unified_SDK_Release_Note.html">V0.4.0(FR)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">V0.4.1(FR)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute/index.html">Contribution Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../support/index.html">Technical Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../terminology.html">UniSDK Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About Telink Semiconductor</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/telink-semi/unisdk-doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/telink-semi/unisdk-doc/edit/main/releases/0.4.1/Unified_SDK_Release_Note.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/telink-semi/unisdk-doc/issues/new?title=Issue%20on%20page%20%2Freleases/0.4.1/Unified_SDK_Release_Note.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/releases/0.4.1/Unified_SDK_Release_Note.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>V0.4.1(FR)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version">Version</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#features">Features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug Fixes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">BREAKING CHANGES</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#note">Note</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#codesize">CodeSize</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="v0-4-1-fr">
+<span id="v041fr"></span><h1>V0.4.1(FR)<a class="headerlink" href="#v0-4-1-fr" title="Link to this heading">#</a></h1>
+<section id="version">
+<h2>Version<a class="headerlink" href="#version" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>SDK Version: unisdk V0.4.1</p></li>
+<li><p>Package Versions</p>
+<ul>
+<li><p>MCU packages: B92 (TLSR922X/TLSR952X) 0.1.2, TL321X 0.1.2, TL721X 0.1.2</p></li>
+<li><p>Modules: flashdb 0.1.1, mbedtls 0.1.1, tinyusb 0.1.1 (unchanged from v0.4.0)</p></li>
+<li><p>The MCU packages are locked to this SDK: they declare <code class="docutils literal notranslate"><span class="pre">sdk:</span> <span class="pre">&quot;0.4.1&quot;</span></code></p></li>
+</ul>
+</li>
+<li><p>Chip Version</p>
+<ul>
+<li><p>TLSR952x</p></li>
+<li><p>TL721x A2</p></li>
+<li><p>TL321x A0/A1</p></li>
+</ul>
+</li>
+<li><p>Hardware EVK Version</p>
+<ul>
+<li><p>TLSR952x: C1T266A20</p></li>
+<li><p>TL721x: C1T314A20</p></li>
+<li><p>TL321x: C1T331A20/C1T335A20</p></li>
+</ul>
+</li>
+<li><p>Toolchain Version</p>
+<ul>
+<li><p>TL321X: TL32 ELF MCULIB V5 GCC14.2 (andes-riscv32-v5-gcc14.2)</p></li>
+<li><p>TL721X/TLSR952X/TLSR922X: TL32 ELF MCULIB V5F GCC14.2 (andes-riscv32-v5f-gcc14.2)</p></li>
+<li><p>Zephyr build (all series): Zephyr RISC-V64 SDK v0.17.0</p></li>
+</ul>
+</li>
+</ul>
+<hr style="border-bottom:2.5px solid rgb(146, 240, 161)">
+</section>
+<section id="features">
+<h2>Features<a class="headerlink" href="#features" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>[UART]</p>
+<ul>
+<li><p>Reworked the UART driver API (<code class="docutils literal notranslate"><span class="pre">tlk_uart.h</span></code>): every call now takes a device pointer (<code class="docutils literal notranslate"><span class="pre">&amp;tlk_uart0</span></code>) instead of a UART number, and TX, RX, RTS and CTS are configured and started separately.</p></li>
+<li><p>Added synchronous and asynchronous transfers (<code class="docutils literal notranslate"><span class="pre">tlk_uart_tx</span></code>/<code class="docutils literal notranslate"><span class="pre">tlk_uart_rx</span></code>, <code class="docutils literal notranslate"><span class="pre">tlk_uart_tx_async</span></code>/<code class="docutils literal notranslate"><span class="pre">tlk_uart_rx_async</span></code>) with abort functions, and per-direction blocking, IRQ or DMA modes.</p></li>
+<li><p>Added cyclic RX into a ring of buffers (<code class="docutils literal notranslate"><span class="pre">tlk_uart_rx_cycle</span></code>).</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">tlk_uart_tx_panic</span></code>, which sends from a fault or assert handler, and the <code class="docutils literal notranslate"><span class="pre">TLK_UART_INVALID_ARG</span></code> status.</p></li>
+<li><p>Split the RTS/CTS flow control into its own API (<code class="docutils literal notranslate"><span class="pre">tlk_uart_rts_start</span></code>/<code class="docutils literal notranslate"><span class="pre">tlk_uart_cts_start</span></code>).</p></li>
+<li><p>Added the <code class="docutils literal notranslate"><span class="pre">uart_demo/echo_demo</span></code> and <code class="docutils literal notranslate"><span class="pre">uart_demo/ring_demo</span></code> samples, which replace <code class="docutils literal notranslate"><span class="pre">uart_demo</span></code>.</p></li>
+</ul>
+</li>
+<li><p>[Logger]</p>
+<ul>
+<li><p>Refactored the logger: the UART and USB backends are separate from the common sources, and log messages can be printed immediately or queued.</p></li>
+<li><p>Added truncation and drop detection, and a panic level that prints through <code class="docutils literal notranslate"><span class="pre">tlk_uart_tx_panic</span></code>.</p></li>
+<li><p>The debug options were regrouped under <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_*</span></code> (see BREAKING CHANGES).</p></li>
+</ul>
+</li>
+<li><p>[GPIO]</p>
+<ul>
+<li><p>Added GPIO auto-configuration (<code class="docutils literal notranslate"><span class="pre">TLK_GPIO_AUTO_CONFIG</span></code>) and an LED API (<code class="docutils literal notranslate"><span class="pre">TLK_API_LED</span></code>).</p></li>
+<li><p>Added the debug GPIO API (<code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_GPIO</span></code>) for driving spare pins while debugging.</p></li>
+</ul>
+</li>
+<li><p>[Pinmux]</p>
+<ul>
+<li><p>Added pinmux aliases, including debug GPIO aliases for the boards.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pinmux.h</span></code> now has macros that tell whether a function or alias is assigned, so code can check it with <code class="docutils literal notranslate"><span class="pre">TLK_IS_ENABLED</span></code>.</p></li>
+<li><p>Added pinmux reservation for peripherals. It can be turned off per pin group: ADC differential mode (<code class="docutils literal notranslate"><span class="pre">TLK_ADC_DIFF_RESERVE_PINMUX</span></code>), I2C (<code class="docutils literal notranslate"><span class="pre">TLK_I2C&lt;n&gt;_RESERVE_PINMUX</span></code>) and SPI MISO/IO2-IO3 (<code class="docutils literal notranslate"><span class="pre">TLK_SPI&lt;n&gt;_MISO_RESERVE_PINMUX</span></code>, <code class="docutils literal notranslate"><span class="pre">TLK_SPI&lt;n&gt;_IO23_RESERVE_PINMUX</span></code>).</p></li>
+</ul>
+</li>
+<li><p>[Power Management]</p>
+<ul>
+<li><p>Added the mtimer recovery: the mtimer state is saved before sleep and restored on wake-up. Saving and restoring from PM hooks is now safe.</p></li>
+</ul>
+</li>
+<li><p>[USB]</p>
+<ul>
+<li><p>Added the USB Mass Storage class to the tinyUSB port, with endpoint stall and control ZLP support in the USB drivers of all three cores.</p></li>
+<li><p>Added a USB Mass Storage firmware update (DFU) to the MCUboot bootloader sample (<code class="docutils literal notranslate"><span class="pre">msc</span></code> config).</p></li>
+</ul>
+</li>
+<li><p>[Modules]</p>
+<ul>
+<li><p>MCUboot, the BLE controller and the BLE host are now modules under <code class="docutils literal notranslate"><span class="pre">modules/</span></code>, found by module autodiscovery like the other modules. The <code class="docutils literal notranslate"><span class="pre">subsystem/</span></code> directory is gone.</p></li>
+<li><p>Projects can build against the modules installed in their own <code class="docutils literal notranslate"><span class="pre">modules/</span></code> folder (<code class="docutils literal notranslate"><span class="pre">TLK_PROJECT_MODULES</span></code>, on by default in projects created by the new project wizard).</p></li>
+</ul>
+</li>
+<li><p>[Toolchain]</p>
+<ul>
+<li><p>The toolchain is now chosen by each SoC series of the MCU package. The common <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> no longer maps SoCs to toolchains.</p></li>
+</ul>
+</li>
+<li><p>[Python]</p>
+<ul>
+<li><p>The setup scripts check the Python version and install a supported one where possible.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h2>Bug Fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Critical Bugs：</p>
+<ul>
+<li><p>[UART]</p>
+<ul>
+<li><p>Fixed the UART interrupt handling logic.</p>
+<ul>
+<li><p>Impact Scope: Applications that use the UART in IRQ mode.</p></li>
+<li><p>Update Recommendation: Mandatory update for UART users (requires the new UART API, see BREAKING CHANGES).</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>[Power Management]</p>
+<ul>
+<li><p>The critical section now also covers the prevent-sleep check, so an interrupt can no longer slip in between the check and entering sleep.</p>
+<ul>
+<li><p>Impact Scope: Applications that use the PM with peripherals that prevent sleep.</p></li>
+<li><p>Update Recommendation: Recommended for every application that uses sleep.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>General Bugs：</p>
+<ul>
+<li><p>[Linker]</p>
+<ul>
+<li><p>Fixed the MCUboot linker error when the MCUboot module isn’t installed.</p></li>
+</ul>
+</li>
+<li><p>[Kconfig]</p>
+<ul>
+<li><p>Fixed the I2C Kconfig dependencies.</p></li>
+</ul>
+</li>
+<li><p>[Pinmux]</p>
+<ul>
+<li><p>Renamed the GPIO “input no pull” pinmux function to a consistent name.</p></li>
+</ul>
+</li>
+<li><p>[tinyUSB]</p>
+<ul>
+<li><p>Reverted the tinyUSB patch workaround.</p></li>
+</ul>
+</li>
+<li><p>[VS Code Extension]</p>
+<ul>
+<li><p>Fixed switching between SDK and SRC installations, the cooperation with CMake and the SRC functionality.</p></li>
+<li><p>Improved the Kconfig UX and updated the project Makefile.</p></li>
+</ul>
+</li>
+<li><p>[CI]</p>
+<ul>
+<li><p>Fixed the <code class="docutils literal notranslate"><span class="pre">chip.config</span></code> insertion, the samples build and the fetching of submodules.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="breaking-changes">
+<h2>BREAKING CHANGES<a class="headerlink" href="#breaking-changes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Change Description: The UART API uses device pointers. Functions take <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">tlk_uart_device*</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">&amp;tlk_uart0</span></code>) instead of a UART number, the TX/RX/flow-control configuration is split, and the old flow-control and IRQ helpers were removed.</p>
+<ul>
+<li><p>Impact Scope: All application code that calls <code class="docutils literal notranslate"><span class="pre">tlk_uart_*</span></code>.</p></li>
+<li><p>Update Recommendation: Port the code to the new <code class="docutils literal notranslate"><span class="pre">tlk_uart.h</span></code> API. <code class="docutils literal notranslate"><span class="pre">samples/uart_demo/echo_demo</span></code> and <code class="docutils literal notranslate"><span class="pre">samples/uart_demo/ring_demo</span></code> show the new usage.</p></li>
+</ul>
+</li>
+<li><p>Change Description: The UART Kconfig options were reorganized per direction:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">TLK_UART_USE_BLOCKING/IRQ/DMA</span></code> → <code class="docutils literal notranslate"><span class="pre">TLK_UART_TX_BLOCKING/IRQ/DMA</span></code> and <code class="docutils literal notranslate"><span class="pre">TLK_UART_RX_BLOCKING/IRQ/DMA</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TLK_UART_USE_FLOW_CONTROL</span></code>, <code class="docutils literal notranslate"><span class="pre">TLK_UART_RTS_TRIG_LEVEL</span></code> → <code class="docutils literal notranslate"><span class="pre">TLK_UART_FC_RTS</span></code>, <code class="docutils literal notranslate"><span class="pre">TLK_UART_FC_CTS</span></code>, <code class="docutils literal notranslate"><span class="pre">TLK_UART_FC_RTS_TRIG_LEVEL</span></code></p></li>
+<li><p>The per-instance <code class="docutils literal notranslate"><span class="pre">TLK_UART&lt;n&gt;_TX_*</span></code>/<code class="docutils literal notranslate"><span class="pre">RX_*</span></code>/<code class="docutils literal notranslate"><span class="pre">FLOW_CONTROL*</span></code>/<code class="docutils literal notranslate"><span class="pre">AC_*</span></code> options and <code class="docutils literal notranslate"><span class="pre">TLK_UART_USE_AUTO_CONFIG</span></code> were removed</p></li>
+<li><p>Impact Scope: <code class="docutils literal notranslate"><span class="pre">prj.conf</span></code>, defconfigs and code that use the old UART options.</p></li>
+<li><p>Update Recommendation: Set the new options in <code class="docutils literal notranslate"><span class="pre">prj.conf</span></code> (see the UART samples).</p></li>
+</ul>
+</li>
+<li><p>Change Description: Critical print was removed. <code class="docutils literal notranslate"><span class="pre">TLK_CRITICAL_PRINT*</span></code> and <code class="docutils literal notranslate"><span class="pre">tlk_critical_print.h</span></code> are gone; use the logger’s panic level and <code class="docutils literal notranslate"><span class="pre">tlk_uart_tx_panic</span></code> instead.</p>
+<ul>
+<li><p>Impact Scope: Code and configs that use critical print.</p></li>
+<li><p>Update Recommendation: Remove the <code class="docutils literal notranslate"><span class="pre">TLK_CRITICAL_PRINT*</span></code> options and switch to the logger.</p></li>
+</ul>
+</li>
+<li><p>Change Description: The debug and logger options were regrouped. The <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_INTERFACES</span></code>, <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_CONSOLE</span></code> and <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_ASSERT</span></code> menus were replaced, and several options were renamed, e.g. <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_COLOR</span></code> → <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_COLORING</span></code>, <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_INTERFACE_USB_CDC</span></code> → <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_INTERFACE_USB</span></code>, <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_PERIODIC_PUMP_PERIOD</span></code> → <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_FLUSH_PERIOD</span></code>; the <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_PRIO_HIGH</span></code>/<code class="docutils literal notranslate"><span class="pre">LOW</span></code> priorities were replaced by <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_PRIO_QUEUED</span></code> (next to <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_PRIO_IMMEDIATE</span></code>), and <code class="docutils literal notranslate"><span class="pre">TLK_DEBUG_LOG_CONSOLE_ENABLE_CTRL_CALLBACK</span></code> was removed.</p>
+<ul>
+<li><p>Impact Scope: Projects that configure logging or debug interfaces.</p></li>
+<li><p>Update Recommendation: Reconfigure logging in menuconfig, or update <code class="docutils literal notranslate"><span class="pre">prj.conf</span></code> (see <code class="docutils literal notranslate"><span class="pre">samples/system_demo/log_demo</span></code>).</p></li>
+</ul>
+</li>
+<li><p>Change Description: The MCU packages are locked to the SDK version. MCU packages 0.1.2 install only into UniSDK 0.4.1, and the earlier 0.1.1 packages were re-released to install only into UniSDK 0.4.0.</p>
+<ul>
+<li><p>Impact Scope: Updating an SDK installation while keeping the installed MCU packages.</p></li>
+<li><p>Update Recommendation: Install UniSDK 0.4.1, then install the 0.1.2 MCU packages into it.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="note">
+<h2>Note<a class="headerlink" href="#note" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Development Note: The MCUboot bootloader sample needs the MCUboot module, and its <code class="docutils literal notranslate"><span class="pre">msc</span></code> config also needs a tinyUSB module with Mass Storage support. These module versions aren’t published as packages yet, so in an installed SDK the sample can only be built from the SRC tree.</p></li>
+<li><p>Development Note: The TLSR9528A_DONGLE board has no pinmux definition, so samples that use LEDs or peripheral pins don’t build for it.</p></li>
+</ul>
+</section>
+<section id="codesize">
+<h2>CodeSize<a class="headerlink" href="#codesize" title="Link to this heading">#</a></h2>
+<p>Full CI memory report for all samples and configs built in this release (sizes in bytes): <a class="reference download internal" download="" href="../../_downloads/4798900f61667c1785b5f707858ba20f/memory_report.log"><code class="xref download docutils literal notranslate"><span class="pre">memory_report.log</span></code></a></p>
+<p>Compared with v0.4.0, flash usage is lower for every sample present in both releases, by about 1.2-1.4 KB on average (up to 3.2 KB for <code class="docutils literal notranslate"><span class="pre">umode_demo</span></code>), mainly because critical print was removed and the UART driver changed. RAM grows by about 0.2 KB on average. <code class="docutils literal notranslate"><span class="pre">uart_demo</span></code> was replaced by <code class="docutils literal notranslate"><span class="pre">uart_demo/echo_demo</span></code> and <code class="docutils literal notranslate"><span class="pre">uart_demo/ring_demo</span></code>, and the <code class="docutils literal notranslate"><span class="pre">log_demo</span></code> configs were renamed.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SOC         Sample                                    Config             Flash         RAM        Text        Code      Rodata        Data         BSS         Dec         Hex
+----------  ----------------------------------------  ------------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------
+TL321X      adc_demo                                  def                17489        4882       17458       16254        1204          31        4851       22340        5744
+TL321X      adc_demo                                  max                18449        4910       18414       17246        1168          35        4875       23324        5b1c
+TL321X      adv_demo                                  def                18245       16937       18072       17908         164         173       16764       35009        88c1
+TL321X      audio_demo                                def                25648       11255       25436       23972        1464         212       11043       36691        8f53
+TL321X      ble_controller_demo                       def                91424       25220       90548       90124         424         876       24344      115768       1c438
+TL321X      ble_host_demo                             def               159361       24516      158100      142236       15864        1261       23255      182616       2c958
+TL321X      dma_demo                                  def                17265        5430       17234       15910        1324          31        5399       22664        5888
+TL321X      dma_demo                                  max                24168        5775       24104       22624        1480          64        5711       29879        74b7
+TL321X      flashdb_demo                              def                28624       10028       28468       25972        2496         156        9872       38496        9660
+TL321X      gpio_demo                                 def                 7502        4181        7474        7310         164          28        4153       11655        2d87
+TL321X      gpio_demo                                 max                 8938        4265        8890        8726         164          48        4217       13155        3363
+TL321X      i2c_demo/ds1307                           def                19558        4924       19482       18254        1228          76        4848       24406        5f56
+TL321X      i2c_demo/ping_pong                        master             17726        4843       17678       16382        1296          48        4795       22521        57f9
+TL321X      i2c_demo/ping_pong                        max                18010        4855       17962       16662        1300          48        4807       22817        5921
+TL321X      i2c_demo/ping_pong                        slave              18186        4951       18118       16854        1264          68        4883       23069        5a1d
+TL321X      i2s_demo                                  master             20042        8951       17930       16754        1176        2112        6839       26881        6901
+TL321X      i2s_demo                                  slave              20014        8951       17902       16730        1172        2112        6839       26853        68e5
+TL321X      irq_demo                                  def                15571        5279       15520       14536         984          51        5228       20799        513f
+TL321X      irq_demo                                  max                16079        5287       16028       14960        1068          51        5236       21315        5343
+TL321X      mbedtls_demo                              def               193886        5715      193654      177842       15812         232        5483      199369       30ac9
+TL321X      mcuboot_bootloader_demo                   def               231318       18124      230634      213426       17208         684       17440      248758       3cbb6
+TL321X      mcuboot_bootloader_demo                   max               280560       20932      279832      259864       19968         728       20204      300764       496dc
+TL321X      mcuboot_bootloader_demo                   msc               247212       21912      246484      229068       17416         728       21184      268396       4186c
+TL321X      nv_storage_demo                           def                19420        9995       19332       17796        1536          88        9907       29327        728f
+TL321X      pm_demo                                   def                14944        4901       14884       14404         480          60        4841       19785        4d49
+TL321X      pm_demo                                   max                15160        4901       15100       14620         480          60        4841       20001        4e21
+TL321X      pmp_demo                                  def                16422        4832       16374       15150        1224          48        4784       21206        52d6
+TL321X      pmp_demo                                  max                16674        4844       16626       15362        1264          48        4796       21470        53de
+TL321X      random_demo                               def                16149        4823       16110       14930        1180          39        4784       20933        51c5
+TL321X      random_demo                               max                16409        4835       16370       15186        1184          39        4796       21205        52d5
+TL321X      rf_demo                                   brx                27984       17909       27798       26570        1228         186       17723       45707        b28b
+TL321X      rf_demo                                   btx                28432       17921       28246       26890        1356         186       17735       46167        b457
+TL321X      rf_demo                                   mrx                28056       17913       27870       26642        1228         186       17727       45783        b2d7
+TL321X      rf_demo                                   mrx_fs             30048       17913       29858       28614        1244         190       17723       47771        ba9b
+TL321X      rf_demo                                   mtx                28500       17925       28314       26958        1356         186       17739       46239        b49f
+TL321X      rf_demo                                   mtx_fs             30488       17925       30298       28926        1372         190       17735       48223        bc5f
+TL321X      rf_demo                                   prx                28476       17909       28290       27050        1240         186       17723       46199        b477
+TL321X      rf_demo                                   ptx                28956       17921       28770       27402        1368         186       17735       46691        b663
+TL321X      rf_demo                                   srt                27992       17909       27806       26578        1228         186       17723       45715        b293
+TL321X      rf_demo                                   srx                28040       17909       27854       26626        1228         186       17723       45763        b2c3
+TL321X      rf_demo                                   str                28432       17921       28246       26890        1356         186       17735       46167        b457
+TL321X      rf_demo                                   stx                28472       17921       28286       26930        1356         186       17735       46207        b47f
+TL321X      spi_demo                                  master             19810        4927       19750       18586        1164          60        4867       24677        6065
+TL321X      spi_demo                                  slave              18826        4927       18766       17634        1132          60        4867       23693        5c8d
+TL321X      stimer_demo                               def                 8714        4269        8662        8498         164          52        4217       12931        3283
+TL321X      system_demo/log_demo                      i_uart             17393        5122       17362       15714        1648          31        5091       22484        57d4
+TL321X      system_demo/log_demo                      q_uart             18505        7938       18474       16754        1720          31        7907       26412        672c
+TL321X      system_demo/log_demo                      q_usb_loop         29923        8568       29834       27494        2340          89        8479       38402        9602
+TL321X      system_demo/log_demo                      q_usb_sched        30519        8664       30338       28006        2332         181        8483       39002        985a
+TL321X      system_demo/task_planner_demo             loop               16021        4815       15990       14850        1140          31        4784       20805        5145
+TL321X      system_demo/task_planner_demo             scheduler          16446        4860       16374       15238        1136          72        4788       21234        52f2
+TL321X      system_demo/task_planner_demo             timers             16690        4868       16610       15466        1144          80        4788       21478        53e6
+TL321X      tinyusb_demos/usb_device/cdc_demo         def                30958        5779       30862       29082        1780          96        5683       36641        8f21
+TL321X      tinyusb_demos/usb_device/mic_demo         def                35076        6339       34972       33052        1920         104        6235       41311        a15f
+TL321X      tinyusb_demos/usb_device/spk_demo         def                33432        6399       33248       31328        1920         184        6215       39647        9adf
+TL321X      uart_demo/echo_demo                       def                16938        4460       16866       15902         964          72        4388       21326        534e
+TL321X      uart_demo/echo_demo                       max                23024        4628       22940       21592        1348          84        4544       27568        6bb0
+TL321X      uart_demo/ring_demo                       def                16890        4920       16802       16026         776          88        4832       21722        54da
+TL321X      umode_demo                                def                10565        4191       10534       10260         274          31        4160       14725        3985
+TL321X      umode_demo                                max                10617        4191       10586       10284         302          31        4160       14777        39b9
+TL321X      wdt_demo                                  def                16528        4824       16492       15284        1208          36        4788       21316        5344
+TL321X      wdt_demo                                  max                21928        5064       21864       20604        1260          64        5000       26928        6930
+TL721X      adc_demo                                  def                20181        4882       20150       18938        1212          31        4851       25032        61c8
+TL721X      adc_demo                                  max                21165        4910       21130       19954        1176          35        4875       26040        65b8
+TL721X      adv_demo                                  def                20563        4621       20394       20222         172         169        4452       25015        61b7
+TL721X      audio_demo                                def                28508       11267       28292       26816        1476         216       11051       39559        9a87
+TL721X      ble_controller_demo                       def                93934       12728       93062       92662         400         872       11856      105790       19d3e
+TL721X      ble_host_demo                             def               161801       12024      160544      144700       15844        1257       10767      172568       2a218
+TL721X      dma_demo                                  def                19985        5430       19954       18622        1332          31        5399       25384        6328
+TL721X      dma_demo                                  max                26932        5791       26864       25376        1488          68        5723       32655        7f8f
+TL721X      flashdb_demo                              def                31336       10028       31180       28676        2504         156        9872       41208        a0f8
+TL721X      gpio_demo                                 def                10214        4181       10186       10014         172          28        4153       14367        381f
+TL721X      gpio_demo                                 max                11746        4277       11694       11522         172          52        4225       15971        3e63
+TL721X      i2c_demo/ds1307                           def                22374        4936       22294       21058        1236          80        4856       27230        6a5e
+TL721X      i2c_demo/ping_pong                        master             20442        4843       20394       19090        1304          48        4795       25237        6295
+TL721X      i2c_demo/ping_pong                        max                20726        4855       20678       19370        1308          48        4807       25533        63bd
+TL721X      i2c_demo/ping_pong                        slave              21098        4963       21026       19754        1272          72        4891       25989        6585
+TL721X      i2s_demo                                  master             23142        8971       21010       19826        1184        2132        6839       29981        751d
+TL721X      i2s_demo                                  slave              23114        8971       20982       19802        1180        2132        6839       29953        7501
+TL721X      irq_demo                                  def                18573        5291       18518       17526         992          55        5236       23809        5d01
+TL721X      irq_demo                                  max                19081        5299       19026       17950        1076          55        5244       24325        5f05
+TL721X      mbedtls_demo                              def               196966        5719      196734      180914       15820         232        5487      202453       316d5
+TL721X      mcuboot_bootloader_demo                   def               235190      110160      234506      217286       17220         684      109476      344666       5425a
+TL721X      mcuboot_bootloader_demo                   max               284560      112980      283828      263848       19980         732      112248      396808       60e08
+TL721X      mcuboot_bootloader_demo                   msc               251896      113980      251164      233736       17428         732      113248      365144       59258
+TL721X      nv_storage_demo                           def                22136        9995       22048       20504        1544          88        9907       32043        7d2b
+TL721X      pm_demo                                   def                17944        4921       17880       17392         488          64        4857       22801        5911
+TL721X      pm_demo                                   max                18160        4921       18096       17608         488          64        4857       23017        59e9
+TL721X      pmp_demo                                  def                19138        4832       19090       17858        1232          48        4784       23922        5d72
+TL721X      pmp_demo                                  max                19386        4844       19338       18066        1272          48        4796       24182        5e76
+TL721X      random_demo                               def                18865        4823       18826       17638        1188          39        4784       23649        5c61
+TL721X      random_demo                               max                19125        4835       19086       17894        1192          39        4796       23921        5d71
+TL721X      rf_demo                                   brx                30308        5593       30126       28890        1236         182        5411       35719        8b87
+TL721X      rf_demo                                   btx                30752        5605       30570       29206        1364         182        5423       36175        8d4f
+TL721X      rf_demo                                   mrx                30380        5597       30198       28962        1236         182        5415       35795        8bd3
+TL721X      rf_demo                                   mrx_fs             32320        5597       32134       30882        1252         186        5411       37731        9363
+TL721X      rf_demo                                   mtx                30824        5609       30642       29278        1364         182        5427       36251        8d9b
+TL721X      rf_demo                                   mtx_fs             32760        5609       32574       31194        1380         186        5423       38183        9527
+TL721X      rf_demo                                   prx                30804        5593       30622       29374        1248         182        5411       36215        8d77
+TL721X      rf_demo                                   ptx                31268        5605       31086       29710        1376         182        5423       36691        8f53
+TL721X      rf_demo                                   srt                30316        5593       30134       28898        1236         182        5411       35727        8b8f
+TL721X      rf_demo                                   srx                30368        5593       30186       28950        1236         182        5411       35779        8bc3
+TL721X      rf_demo                                   str                30752        5605       30570       29206        1364         182        5423       36175        8d4f
+TL721X      rf_demo                                   stx                30800        5605       30618       29254        1364         182        5423       36223        8d7f
+TL721X      spi_demo                                  master             23898        4947       23826       22654        1172          72        4875       28773        7065
+TL721X      spi_demo                                  slave              22998        4947       22926       21786        1140          72        4875       27873        6ce1
+TL721X      stimer_demo                               def                11618        4281       11562       11390         172          56        4225       15843        3de3
+TL721X      system_demo/log_demo                      i_uart             20109        5122       20078       18422        1656          31        5091       25200        6270
+TL721X      system_demo/log_demo                      q_uart             21225        7938       21194       19466        1728          31        7907       29132        71cc
+TL721X      system_demo/log_demo                      q_usb_loop         33343        8580       33250       30902        2348          93        8487       41830        a366
+TL721X      system_demo/log_demo                      q_usb_sched        33935        8672       33754       31414        2340         181        8491       42426        a5ba
+TL721X      system_demo/task_planner_demo             loop               18737        4815       18706       17558        1148          31        4784       23521        5be1
+TL721X      system_demo/task_planner_demo             scheduler          19162        4860       19090       17946        1144          72        4788       23950        5d8e
+TL721X      system_demo/task_planner_demo             timers             19406        4868       19326       18174        1152          80        4788       24194        5e82
+TL721X      tinyusb_demos/usb_device/cdc_demo         def                34354        5791       34254       32466        1788         100        5691       40045        9c6d
+TL721X      tinyusb_demos/usb_device/mic_demo         def                38504        6351       38396       36468        1928         108        6243       44747        aecb
+TL721X      tinyusb_demos/usb_device/spk_demo         def                36892        6411       36704       34776        1928         188        6223       43115        a86b
+TL721X      uart_demo/echo_demo                       def                19846        4472       19770       18798         972          76        4396       24242        5eb2
+TL721X      uart_demo/echo_demo                       max                25808        4644       25720       24364        1356          88        4556       30364        769c
+TL721X      uart_demo/ring_demo                       def                19798        4932       19706       18922         784          92        4840       24638        603e
+TL721X      umode_demo                                def                13277        4191       13246       12964         282          31        4160       17437        441d
+TL721X      umode_demo                                max                13329        4191       13298       12988         310          31        4160       17489        4451
+TL721X      wdt_demo                                  def                19244        4824       19208       17992        1216          36        4788       24032        5de0
+TL721X      wdt_demo                                  max                24620        5080       24552       23284        1268          68        5012       29632        73c0
+TLSR952X    adc_demo                                  def                17193        4882       17154       15946        1208          39        4843       22036        5614
+TLSR952X    adc_demo                                  max                18241        4910       18198       17026        1172          43        4867       23108        5a44
+TLSR952X    adv_demo                                  def                16111        4555       15982       15814         168         129        4426       20537        5039
+TLSR952X    audio_demo                                def                25932       11183       25796       24360        1436         136       11047       36979        9073
+TLSR952X    ble_controller_demo                       def                86426       12852       85598       85218         380         828       12024       98450       18092
+TLSR952X    ble_host_demo                             def               154553       12148      153340      137520       15820        1213       10935      165488       28670
+TLSR952X    dma_demo                                  def                17297        5434       17258       15930        1328          39        5395       22692        58a4
+TLSR952X    dma_demo                                  max                24816        5803       24736       23252        1484          80        5723       30539        774b
+TLSR952X    flashdb_demo                              def                28504       10032       28340       25840        2500         164        9868       38372        95e4
+TLSR952X    gpio_demo                                 def                 7866        4188        7830        7662         168          36        4152       12018        2ef2
+TLSR952X    gpio_demo                                 max                 9414        4284        9354        9186         168          60        4224       13638        3546
+TLSR952X    i2c_demo/ds1307                           def                19638        4940       19550       18318        1232          88        4852       24490        5faa
+TLSR952X    i2c_demo/ping_pong                        master             17694        4847       17638       16338        1300          56        4791       22485        57d5
+TLSR952X    i2c_demo/ping_pong                        max                17978        4859       17922       16618        1304          56        4803       22781        58fd
+TLSR952X    i2c_demo/ping_pong                        slave              18354        4967       18274       17006        1268          80        4887       23241        5ac9
+TLSR952X    i2s_demo                                  master             19954        8967       17822       16642        1180        2132        6835       26789        68a5
+TLSR952X    i2s_demo                                  slave              19926        8967       17794       16618        1176        2132        6835       26761        6889
+TLSR952X    irq_demo                                  def                15917        5295       15854       14866         988          63        5232       21149        529d
+TLSR952X    irq_demo                                  max                16425        5303       16362       15290        1072          63        5240       21665        54a1
+TLSR952X    mbedtls_demo                              def               194114        6011      193874      178058       15816         240        5771      199885       30ccd
+TLSR952X    mcuboot_bootloader_demo                   def               232666      110452      231974      214754       17220         692      109760      342426       5399a
+TLSR952X    mcuboot_bootloader_demo                   max               281700      113216      280960      260980       19980         740      112476      394176       603c0
+TLSR952X    mcuboot_bootloader_demo                   msc               249004      114216      248264      230836       17428         740      113476      362480       587f0
+TLSR952X    nv_storage_demo                           def                19304        9999       19208       17668        1540          96        9903       29207        7217
+TLSR952X    pm_demo                                   def                15960        4929       15884       15400         484          76        4853       20813        514d
+TLSR952X    pm_demo                                   max                16176        4929       16100       15616         484          76        4853       21029        5225
+TLSR952X    pmp_demo                                  def                16390        4836       16334       15106        1228          56        4780       21170        52b2
+TLSR952X    pmp_demo                                  max                16638        4848       16582       15314        1268          56        4792       21430        53b6
+TLSR952X    random_demo                               def                16117        4827       16070       14886        1184          47        4780       20897        51a1
+TLSR952X    random_demo                               max                16377        4839       16330       15142        1188          47        4792       21169        52b1
+TLSR952X    rf_demo                                   brx                25476        5529       25334       24102        1232         142        5387       30863        788f
+TLSR952X    rf_demo                                   btx                25924        5541       25782       24422        1360         142        5399       31323        7a5b
+TLSR952X    rf_demo                                   mrx                25616        5533       25474       24242        1232         142        5391       31007        791f
+TLSR952X    rf_demo                                   mrx_fs             26604        5533       26458       25226        1232         146        5387       31991        7cf7
+TLSR952X    rf_demo                                   mtx                26064        5545       25922       24562        1360         142        5403       31467        7aeb
+TLSR952X    rf_demo                                   mtx_fs             27048        5545       26902       25542        1360         146        5399       32447        7ebf
+TLSR952X    rf_demo                                   prx                25944        5529       25802       24558        1244         142        5387       31331        7a63
+TLSR952X    rf_demo                                   ptx                26432        5541       26290       24918        1372         142        5399       31831        7c57
+TLSR952X    rf_demo                                   srt                25484        5529       25342       24110        1232         142        5387       30871        7897
+TLSR952X    rf_demo                                   srx                25536        5529       25394       24162        1232         142        5387       30923        78cb
+TLSR952X    rf_demo                                   str                25924        5541       25782       24422        1360         142        5399       31323        7a5b
+TLSR952X    rf_demo                                   stx                25972        5541       25830       24470        1360         142        5399       31371        7a8b
+TLSR952X    spi_demo                                  master             21270        4951       21190       20022        1168          80        4871       26141        661d
+TLSR952X    spi_demo                                  slave              20250        4951       20170       19034        1136          80        4871       25121        6221
+TLSR952X    stimer_demo                               def                 9270        4288        9206        9038         168          64        4224       13494        34b6
+TLSR952X    system_demo/log_demo                      i_uart             17361        5126       17322       15670        1652          39        5087       22448        57b0
+TLSR952X    system_demo/log_demo                      q_uart             18477        7938       18438       16714        1724          39        7899       26376        6708
+TLSR952X    system_demo/log_demo                      q_usb_loop         30527        8532       30426       28170        2256         101        8431       38958        982e
+TLSR952X    system_demo/log_demo                      q_usb_sched        31119        8616       30930       28682        2248         189        8427       39546        9a7a
+TLSR952X    system_demo/task_planner_demo             loop               15993        4819       15954       14810        1144          39        4780       20773        5125
+TLSR952X    system_demo/task_planner_demo             scheduler          16418        4864       16338       15198        1140          80        4784       21202        52d2
+TLSR952X    system_demo/task_planner_demo             timers             16666        4872       16578       15430        1148          88        4784       21450        53ca
+TLSR952X    tinyusb_demos/usb_device/cdc_demo         def                31158        5739       31050       29354        1696         108        5631       36789        8fb5
+TLSR952X    tinyusb_demos/usb_device/mic_demo         def                35804        6295       35692       33860        1832         112        6183       41987        a403
+TLSR952X    tinyusb_demos/usb_device/spk_demo         def                33596        6275       33484       31668        1816         112        6163       39759        9b4f
+TLSR952X    uart_demo/echo_demo                       def                16822        4476       16738       15770         968          84        4392       21214        52de
+TLSR952X    uart_demo/echo_demo                       max                23328        4656       23228       21876        1352         100        4556       27884        6cec
+TLSR952X    uart_demo/ring_demo                       def                16742        4936       16642       15862         780         100        4836       21578        544a
+TLSR952X    umode_demo                                def                10621        4195       10582       10304         278          39        4156       14777        39b9
+TLSR952X    umode_demo                                max                10673        4195       10634       10328         306          39        4156       14829        39ed
+TLSR952X    wdt_demo                                  def                16496        4828       16452       15240        1212          44        4784       21280        5320
+TLSR952X    wdt_demo                                  max                22392        5092       22312       21048        1264          80        5012       27404        6b0c
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../0.4.0/Unified_SDK_Release_Note.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">V0.4.0(FR)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../contribute/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Contribution Guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version">Version</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#features">Features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug Fixes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes">BREAKING CHANGES</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#note">Note</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#codesize">CodeSize</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Telink Semiconductor
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright Telink Semiconductor.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+<div style="text-align: right; margin-top: 1rem; padding: 0.5rem 1rem; border-top: 1px solid #eee;">
+  <a href="../../_downloads/unisdk-doc.pdf" style="font-size: 0.85rem; color: #0a2d72; text-decoration: none;">
+    &#128196; Download PDF
+  </a>
+</div>
+<script>
+var currentVersion = "0.4.1";
+var currentLang = "en";
+</script>
+<script>
+(function() {
+  'use strict';
+  function injectSwitchers() {
+    var navbarEnd = document.querySelector(".navbar-header-items__end");
+    if (!navbarEnd) return;
+
+    var langHtml = [
+      '<div class="navbar-item">',
+      '  <div class="language-selector">',
+      '    <select id="language-select" onchange="switchLanguage(this.value)" style="appearance:auto;background:#F5F7FA;border:1px solid #ccc;border-radius:4px;padding:0.25rem 0.5rem;font-size:0.85rem;cursor:pointer;">',
+      '      <option value="en"' + (currentLang === "en" ? " selected" : "") + '>English</option>',
+      '      <option value="zh"' + (currentLang === "zh" ? " selected" : "") + '>中文</option>',
+      '    </select>',
+      '  </div>',
+      '</div>'
+    ].join("");
+    navbarEnd.insertAdjacentHTML("beforeend", langHtml);
+
+    var verHtml = [
+      '<div class="navbar-item">',
+      '  <div class="version-selector">',
+      '    <select id="version-select" onchange="switchVersion(this.value)" style="appearance:auto;background:#F5F7FA;border:1px solid #ccc;border-radius:4px;padding:0.25rem 0.5rem;font-size:0.85rem;cursor:pointer;">',
+      '      <option value="">Loading...</option>',
+      '    </select>',
+      '  </div>',
+      '</div>'
+    ].join("");
+    navbarEnd.insertAdjacentHTML("beforeend", verHtml);
+
+    var script = document.createElement("script");
+    script.src = "../../_static/version_switcher.js";
+    document.body.appendChild(script);
+  }
+
+  function switchLanguage(lang) {
+    var currentPath = window.location.pathname;
+    var newPath = currentPath.replace(/\/[a-z]{2}\//, "/" + lang + "/");
+    if (newPath !== currentPath) {
+      window.location.href = newPath;
+    }
+  }
+
+  window.switchVersion = function(url) {
+    if (url) {
+      window.location.href = url;
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectSwitchers);
+  } else {
+    injectSwitchers();
+  }
+})();
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var versionBadge = document.createElement("span");
+    versionBadge.className = "version-badge";
+    versionBadge.textContent = "0.4.1";
+    var footer = document.querySelector(".telink-footer .footer-copyright");
+    if (footer) {
+      footer.appendChild(versionBadge);
+    }
+  });
+</script>
+
+
+<footer class="telink-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>Telink Semiconductor</h5>
+        <p style="font-size: 0.85rem; opacity: 0.8;">
+          Leading provider of low-power, high-performance wireless connectivity
+          SoC solutions for IoT, industrial, and automotive applications.
+        </p>
+      </div>
+      <div class="col-md-2">
+        <h5>Resources</h5>
+        <ul class="footer-links">
+          <li><a href="https://www.telink-semi.cn/" target="_blank">Official Website</a></li>
+          <li><a href="https://doc.telink-semi.cn/" target="_blank">Documentation Center</a></li>
+          <li><a href="https://forum.telink-semi.cn/" target="_blank">Technical Forum</a></li>
+          <li><a href="https://products.telink-semi.cn/" target="_blank">Product Selector</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2">
+        <h5>Developers</h5>
+        <ul class="footer-links">
+          <li><a href="https://github.com/telink-semi/unisdk" target="_blank">UniSDK on GitHub</a></li>
+          <li><a href="https://github.com/telink-semi/unisdk-doc" target="_blank">Docs Repository</a></li>
+          <li><a href="https://gitee.com/telink-semi" target="_blank">Gitee Repository</a></li>
+          <li><a href="https://www.telink-semi.cn/development-tools" target="_blank">Development Tools</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2">
+        <h5>Support</h5>
+        <ul class="footer-links">
+          <li><a href="../../support/index">Contact Support</a></li>
+          <li><a href="https://www.telink-semi.cn/applications" target="_blank">Applications</a></li>
+          <li><a href="../../about/index">About Telink</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2">
+        <h5>Connect</h5>
+        <ul class="footer-links">
+          <li><a href="mailto:telinksales@telink-semi.com">Sales Inquiry</a></li>
+          <li><a href="https://www.telink-semi.cn/news" target="_blank">News & Events</a></li>
+          <li><a href="https://www.telink-semi.cn/careers" target="_blank">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      &copy; Telink Semiconductor. All rights reserved.
+      
+      <span class="version-badge">0.4.1</span>
+      
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>
