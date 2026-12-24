@@ -27,6 +27,7 @@ Current version information is defined in `common/include/tlk_sdk_version.h`.
 | 0.3.0 | ✅ | ✅ | ✅ | ✅ | Adds BLE Host v2, MCUboot, TL321X i2s |
 | 0.4.0 | ✅ | ✅ | ✅ | ✅ | Modular SDK: TLKPKG packages, registry server, git fallback |
 | 0.4.1 | ✅ | ✅ | ✅ | ✅ | New UART API, logger refactor, pinmux aliases/reservation; MCU packages 0.1.2 |
+| 0.4.2 | ✅ | ✅ | ✅ | ✅ | FreeRTOS, BLE host and MCUboot packages, new build system; MCU packages 0.1.3 |
 
 ### Toolchain Versions
 
@@ -39,6 +40,10 @@ Current version information is defined in `common/include/tlk_sdk_version.h`.
 | RISC-V GCC | V5.4.1+ |
 
 ## Version History
+
+### v0.4.2
+
+- [v0.4.2 Release Notes](0.4.2/Unified_SDK_Release_Note.md)
 
 ### v0.4.1
 

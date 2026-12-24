@@ -197,6 +197,7 @@ UniSDK — Telink Unified Software Development Kit
    releases/0.3.0/Unified_SDK_Release_Note
    releases/0.4.0/Unified_SDK_Release_Note
    releases/0.4.1/Unified_SDK_Release_Note
+   releases/0.4.2/Unified_SDK_Release_Note
    contribute/index
    support/index
    terminology
