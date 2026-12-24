@@ -21,13 +21,13 @@ Current version information is defined in `common/include/tlk_sdk_version.h`.
 
 ### Chip Support Matrix
 
-| SDK Version | TL321X | TL721X | TLSR922X | TLSR952X | Notes |
-|---------|--------|--------|----------|----------|------|
-| 0.2.0 | ✅ | ✅ | ✅ | ✅ | Initial version |
-| 0.3.0 | ✅ | ✅ | ✅ | ✅ | Adds BLE Host v2, MCUboot, TL321X i2s |
-| 0.4.0 | ✅ | ✅ | ✅ | ✅ | Modular SDK: TLKPKG packages, registry server, git fallback |
-| 0.4.1 | ✅ | ✅ | ✅ | ✅ | New UART API, logger refactor, pinmux aliases/reservation; MCU packages 0.1.2 |
-| 0.4.2 | ✅ | ✅ | ✅ | ✅ | FreeRTOS, BLE host and MCUboot packages, new build system; MCU packages 0.1.3 |
+| SDK Version | TL321X | TL721X | TLSR922X | TLSR952X | TL322X | Notes |
+|---------|--------|--------|----------|----------|--------|------|
+| 0.2.0 | ✅ | ✅ | ✅ | ✅ | - | Initial version |
+| 0.3.0 | ✅ | ✅ | ✅ | ✅ | - | Adds BLE Host v2, MCUboot, TL321X i2s |
+| 0.4.0 | ✅ | ✅ | ✅ | ✅ | - | Modular SDK: TLKPKG packages, registry server, git fallback |
+| 0.4.1 | ✅ | ✅ | ✅ | ✅ | - | New UART API, logger refactor, pinmux aliases/reservation; MCU packages 0.1.2 |
+| 0.4.2 | ✅ | ✅ | ✅ | ✅ | ✅ (preliminary) | FreeRTOS, BLE host and MCUboot packages, new build system; MCU packages 0.1.3, TL322X 0.1.0 |
 
 ### Toolchain Versions
 
